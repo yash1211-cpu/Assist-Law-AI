@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚖️ Legal Assist AI - Indian Legal Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Add this CSS for link styling in chat messages */
+        .message a {
+            color: #4f46e5;
+            text-decoration: underline;
+        }
+        
+        .message a:hover {
+            color: #3730a3;
+            text-decoration: none;
+        }
+        
+        /* Rest of your existing CSS styles */
+        /* ... */
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Initial Loader -->
+    <div id="loader">
+        <div class="loader-logo">
+            <i class="fas fa-scale-balanced"></i>
+        </div>
+        <div class="loader-text">LegalAssist AI</div>
+        <div class="loader-subtext">Your intelligent Indian legal assistant</div>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <button class="start-button" id="startButton">Ask Me Anything</button>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Legal Assist AI</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-submit">Login</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form class="auth-form" id="registerForm">
+                <div class="input-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="input-group">
+                    <label for="registerConfirm">Confirm Password</label>
+                    <input type="password" id="registerConfirm" required>
+                </div>
+                <button type="submit" class="auth-submit">Register</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Profile Dashboard Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Profile</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="profile-content">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">User Name</h3>
+                        <p id="profileEmail">user@example.com</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="chatsCount">0</span>
+                        <span class="stat-label">Chats</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="documentsCount">0</span>
+                        <span class="stat-label">Documents</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="queriesCount">0</span>
+                        <span class="stat-label">Queries</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="profile-btn" id="editProfileBtn">Edit Profile</button>
+                    <button class="profile-btn logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form class="auth-form" id="editProfileForm">
+                <div class="input-group">
+                    <label for="editName">Full Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="input-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="currentPassword">Current Password (to confirm changes)</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="input-group">
+                    <label for="newPassword">New Password (leave blank to keep current)</label>
+                    <input type="password" id="newPassword">
+                </div>
+                <div class="input-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword">
+                </div>
+                <button type="submit" class="auth-submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app">
+        <div class="container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="logo-container">
+                    <div class="logo">⚖️</div>
+                    <h1>LegalAssist AI</h1>
+                    <span class="tagline">Your Intelligent Indian Legal Assistant</span>
+                </div>
+                
+                <ul class="menu">
+                    <li><a href="#" id="newChatBtn"><i class="fas fa-plus"></i> <span>New Chat</span></a></li>
+                    <li><a href="#" id="recentBtn"><i class="fas fa-history"></i> <span>Recent</span></a></li>
+                    <li><a href="#" id="profileBtn"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                </ul>
+                
+                <div class="recent-searches" id="recentSearches">
+                    <h3>Recent Searches</h3>
+                    <div class="recent-list" id="recentList">
+                        <!-- Recent searches will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="user-section">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="userDisplayName">Guest User</div>
+                        <div class="user-title" id="userStatus">Offline</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Animated Header with Logo -->
+                <header class="animated-header">
+                    <div class="header-logo-container">
+                        <div class="header-logo">⚖️</div>
+                        <h1>Legal Assist AI</h1>
+                        <span class="header-tagline">Your Intelligent Indian Legal Assistant</span>
+                    </div>
+                </header>
+
+                <!-- Animated Chat Container -->
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message welcome-message">
+                            <div class="typing-animation">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                            <p class="welcome-text">Hello! I'm your AI legal assistant. How can I help you with Indian legal matters today?</p>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Section -->
+                    <div class="file-upload-section">
+                        <label for="fileInput" class="file-upload-btn">
+                            <i class="fas fa-paperclip"></i> Upload Legal Document (PDF/DOCX)
+                        </label>
+                        <input type="file" id="fileInput" accept=".pdf,.docx,.doc" hidden>
+                        <div id="fileName" class="file-name"></div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <textarea id="userInput" placeholder="Ask your legal question or upload a document..."></textarea>
+                        <button id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feature Highlights -->
+                <div class="features-section">
+                    <h3>✨ What I Can Help With</h3>
+                    <div class="features-grid">
+                        <div class="feature-card"><i class="fas fa-file-alt"></i> Document Analysis</div>
+                        <div class="feature-card"><i class="fas fa-gavel"></i> Legal Advice</div>
+                        <div class="feature-card"><i class="fas fa-search"></i> Case Research</div>
+                        <div class="feature-card"><i class="fas fa-sync-alt"></i> Law Updates</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
